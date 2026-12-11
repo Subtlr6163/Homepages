@@ -23,6 +23,7 @@ export function HitokotoCard() {
         <span className="from">{failed ? "点右上角换一句" : from}</span>
         <GlassButton
           size="sm"
+          pull={false}
           className="w-9 !px-0"
           aria-label="换一句"
           icon={<RefreshIcon />}

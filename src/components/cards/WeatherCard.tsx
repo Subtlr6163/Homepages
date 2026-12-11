@@ -69,16 +69,16 @@ export function WeatherCard() {
 
       <ul className="w-meta">
         <li>
-          湿度<b>{failed || current?.relative_humidity_2m == null ? "--" : `${Math.round(current.relative_humidity_2m)}%`}</b>
+          湿度
+          <b>{failed || current?.relative_humidity_2m == null ? "--" : `${Math.round(current.relative_humidity_2m)}%`}</b>
         </li>
         <li>
-          体感<b>{failed || current?.apparent_temperature == null ? "--" : `${Math.round(current.apparent_temperature)}°`}</b>
+          体感
+          <b>{failed || current?.apparent_temperature == null ? "--" : `${Math.round(current.apparent_temperature)}°`}</b>
         </li>
         <li>
           风速
-          <b>
-            {failed || current?.wind_speed_10m == null ? "--" : `${Math.round(current.wind_speed_10m)} km/h`}
-          </b>
+          <b>{failed || current?.wind_speed_10m == null ? "--" : `${Math.round(current.wind_speed_10m)} km/h`}</b>
         </li>
       </ul>
     </GlassCard>

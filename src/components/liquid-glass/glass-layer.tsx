@@ -211,9 +211,9 @@ export type GlassLayerProps = {
 }
 
 /** Size of the hover/press response. Matches the kit's Button. */
-const PRESS_SCALE = 1.08
-const HOVER_SCALE = 1.04
-const HOVER_GROW = 0.08
+const PRESS_SCALE = 1.05
+const HOVER_SCALE = 1.02
+const HOVER_GROW = 0.04
 const MAX_GROW_PX = 6
 /** Gap between the separated droplet and the body, as a share of the height. */
 const DROPLET_GAP = 0.25

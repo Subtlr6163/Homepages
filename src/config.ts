@@ -48,8 +48,11 @@ export const APP_CONFIG = {
     refreshMinutes: 15,
   } satisfies WeatherConfig,
 
-  /** 背景图（同源或允许 CORS 的图片）；null 用下面的纯色 + 光斑 */
+  /** 背景图：必应每日壁纸，已下载成本地同源文件 */
   BACKGROUND_IMAGE: "/assets/wallpaper.jpg",
+
+  /** 仓库地址（页脚链接） */
+  REPO_URL: "https://github.com/Subtlr6163/Homepages",
 };
 
 export type AppConfig = typeof APP_CONFIG;

@@ -510,7 +510,7 @@ export const LIGHT = {
 
 /** Every spring the kit uses. Hover width/height bounce out of phase: the glass wobbles like a drop. */
 export const SPRINGS = {
-  press: { omega: 16, zeta: 0.6 },
+  press: { omega: 14, zeta: 0.9 },
   hoverX: { omega: 17, zeta: 0.42 },
   hoverY: { omega: 12, zeta: 0.34 },
   /** A droplet separating from the body: slow, one small overshoot. */

@@ -104,6 +104,7 @@ body {
 .mac-menubar span:hover {
   background: rgba(255, 255, 255, 0.18);
 }
+
 .apple-logo {
   height: 16px;
   width: auto;
@@ -128,14 +129,6 @@ body {
   margin-left: 10px;
   letter-spacing: -0.2px;
   line-height: 1;
-}
-.sb-right svg {
-  display: block;
-}
-.sb-wifi {
-  width: 26px;
-  height: auto;
-  display: block;
 }
 
 .ios-statusbar {
@@ -162,8 +155,16 @@ body {
 .sb-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 3px;
   margin-right: 2px;
+}
+.sb-right svg {
+  display: block;
+}
+.sb-wifi {
+  width: 26px;
+  height: auto;
+  display: block;
 }
 .dynamic-island {
   position: absolute;
@@ -542,6 +543,15 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.search-add {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--muted);
+  white-space: nowrap;
+}
 .search-empty {
   padding: 14px;
   font-size: 13px;
@@ -760,61 +770,50 @@ body {
   color: var(--muted-2);
 }
 
-.search-add {
-  font-size: 12px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-
 /* ===== 跟随玻璃 tone 的文字颜色 =====
  * 上游玻璃会按背后亮度给宿主打 data-glass-tone="light" | "dark"。
  * 浅色玻璃上把文字切成深色，否则白字在亮背景上读不清。
  */
-[data-glass-tone=light] {
+[data-glass-tone="light"] {
   color: #12141c;
   --text: #12141c;
   --muted: rgba(18, 20, 28, 0.66);
   --muted-2: rgba(18, 20, 28, 0.48);
 }
-[data-glass-tone=light] :is(h1, h2, h3, p, li, b, span, .name, .bio) {
+[data-glass-tone="light"] :is(h1, h2, h3, p, li, b, span, .name, .bio) {
   text-shadow: none;
 }
-[data-glass-tone=light] .search input {
+[data-glass-tone="light"] .search input {
   color: #12141c;
   border-color: rgba(0, 0, 0, 0.16);
   background: rgba(255, 255, 255, 0.34);
 }
-[data-glass-tone=light] .search input::placeholder {
+[data-glass-tone="light"] .search input::placeholder {
   color: rgba(18, 20, 28, 0.45);
 }
-[data-glass-tone=light] .progress-track {
+[data-glass-tone="light"] .progress-track {
   background: rgba(0, 0, 0, 0.16);
 }
-[data-glass-tone=light] .progress-buffer {
+[data-glass-tone="light"] .progress-buffer {
   background: rgba(0, 0, 0, 0.18);
 }
-[data-glass-tone=light] .w-day {
+[data-glass-tone="light"] .w-day {
   background: rgba(255, 255, 255, 0.36);
   border-color: rgba(0, 0, 0, 0.1);
   color: rgba(18, 20, 28, 0.66);
 }
-[data-glass-tone=light] .w-day b {
+[data-glass-tone="light"] .w-day b {
   color: #12141c;
 }
-[data-glass-tone=light] .tag {
+[data-glass-tone="light"] .tag {
   border-color: rgba(0, 0, 0, 0.18);
 }
-[data-glass-tone=light] .search-add {
+[data-glass-tone="light"] .search-add {
   color: rgba(18, 20, 28, 0.72);
   border-color: rgba(0, 0, 0, 0.14);
   background: rgba(255, 255, 255, 0.32);
 }
-[data-glass-tone=light] .search-result {
+[data-glass-tone="light"] .search-result {
   background: rgba(255, 255, 255, 0.42);
   border-color: rgba(0, 0, 0, 0.12);
 }

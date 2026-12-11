@@ -54,14 +54,15 @@ export function PlayerCard() {
     <GlassCard tint={0.55} blur={3} className="player p-6">
       <div className="now-playing">
         <div className={`disc${p.playing ? " playing" : ""}`}>
-          <img src={p.song?.cover || FALLBACK_COVER} alt={p.song ? `${p.song.name} - ${p.song.artist}` : "cover"} />
+          <img
+            src={p.song?.cover || FALLBACK_COVER}
+            alt={p.song ? `${p.song.name} - ${p.song.artist}` : "cover"}
+          />
           <div className="disc-vinyl" />
         </div>
         <div className="track">
           <h2 className="track-name">{p.song?.name || "还没有在播放"}</h2>
-          <p className="track-artist">
-            {p.song?.artist || "Boomerang — GRX"}
-          </p>
+          <p className="track-artist">{p.song?.artist || "Boomerang — GRX"}</p>
         </div>
       </div>
 
@@ -92,15 +93,30 @@ export function PlayerCard() {
       </div>
 
       <div className="controls">
-        <GlassButton size="md" className="w-10 !px-0" aria-label="上一首" icon={<PrevIcon />} onClick={p.prev} />
+        <GlassButton
+          size="md"
+          pull={false}
+          className="w-10 !px-0"
+          aria-label="上一首"
+          icon={<PrevIcon />}
+          onClick={p.prev}
+        />
         <GlassButton
           size="lg"
+          pull={false}
           className="w-14 !px-0"
           aria-label={p.playing ? "暂停" : "播放"}
           icon={p.playing ? <PauseIcon /> : <PlayIcon />}
           onClick={p.playPause}
         />
-        <GlassButton size="md" className="w-10 !px-0" aria-label="下一首" icon={<NextIcon />} onClick={p.next} />
+        <GlassButton
+          size="md"
+          pull={false}
+          className="w-10 !px-0"
+          aria-label="下一首"
+          icon={<NextIcon />}
+          onClick={p.next}
+        />
       </div>
 
       <div className={`state${p.error ? " is-error" : ""}`}>{p.message}</div>
@@ -118,6 +134,7 @@ export function PlayerCard() {
         />
         <GlassButton
           size="md"
+          pull={false}
           className="w-10 !px-0"
           aria-label="搜索"
           icon={<SearchIcon />}

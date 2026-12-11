@@ -81,7 +81,6 @@ export function normalize(raw: unknown): HitokotoItem | null {
     }
   }
 
-  // apizero 另一种结构：{ code, msg, data: string }
   if (typeof data === "string" && data.trim()) {
     return { text: data.trim(), source: "", author: "", type: "d" };
   }

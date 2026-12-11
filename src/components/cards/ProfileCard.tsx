@@ -19,7 +19,14 @@ export function ProfileCard() {
       <p className="bio">Developer · 喜欢游戏和音乐</p>
       <div className="socials">
         {SOCIALS.map(({ label, href, Icon }) => (
-          <GlassButton key={label} asChild size="md" className="w-10 !px-0" aria-label={label}>
+          <GlassButton
+            key={label}
+            asChild
+            size="md"
+            pull={false}
+            className="w-10 !px-0"
+            aria-label={label}
+          >
             <a
               href={href}
               target={href.startsWith("mailto:") ? undefined : "_blank"}

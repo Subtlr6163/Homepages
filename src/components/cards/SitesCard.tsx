@@ -13,7 +13,7 @@ export function SitesCard() {
       <ul>
         {LINKS.map((l) => (
           <li key={l.href}>
-            <GlassButton asChild size="md" className="w-full">
+            <GlassButton asChild size="md" pull={false} className="w-full">
               <a href={l.href} target="_blank" rel="noopener noreferrer">
                 {l.label}
               </a>
@@ -21,7 +21,7 @@ export function SitesCard() {
           </li>
         ))}
         <li>
-          <GlassButton size="md" className="w-full" disabled>
+          <GlassButton size="md" pull={false} className="w-full" disabled>
             敬请期待
           </GlassButton>
         </li>

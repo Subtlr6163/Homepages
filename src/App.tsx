@@ -11,7 +11,7 @@ import { clock } from "@/lib/weather";
 /**
  * macOS 菜单栏 / iPhone 状态栏
  * 图标直接用 assets/macos/ 里的原图（苹果标、WiFi、电池），尺寸和静态版一致：
- * 苹果标 16px 高、菜单栏 WiFi 14px 高、电池 24×11、状态栏 WiFi 26px 宽。
+ * 苹果标 16px 高、菜单栏 WiFi 14px 高、电池 24×11、状态栏 WiFi 26px 宽、状态栏电池 22×11。
  */
 
 function BatteryIcon({ width = 24, height = 11 }: { width?: number; height?: number }) {
@@ -105,11 +105,10 @@ export default function App() {
 
       <footer className="footer">
         <span>
-          Theme ·{" "}
-          <a href="https://github.com/Subtlr6163/Homepages" target="_blank" rel="noopener noreferrer">
-            LiquidGlass HomePages
-          </a>{" "}
-          · Powered by liquid-glass
+          Powered by{" "}
+          <a href={APP_CONFIG.REPO_URL} target="_blank" rel="noopener noreferrer">
+            (LiquidGlass Homepages)
+          </a>
         </span>
       </footer>
     </>
