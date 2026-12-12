@@ -33,11 +33,12 @@ Node ≥ 20。`@ui-sdk/core` / `@ui-sdk/react` 是 beta 包，锁定在 `0.1.0-b
    - `glass-layer.tsx`：`PRESS_SCALE 1.08 → 1.05`、`HOVER_SCALE 1.04 → 1.02`、`HOVER_GROW 0.08 → 0.04`；
    - `engine.ts`：`SPRINGS.press` 从 `{ omega: 16, zeta: 0.6 }` 改成 `{ omega: 14, zeta: 0.9 }`（更慢、几乎不过冲）。
 2. **页脚**：`Powered by LiquidGlass Homepages`（不带括号），链接到 `https://github.com/Subtlr6163/Homepages`（`src/config.ts` 的 `REPO_URL`）。
-3. **背景随文档滚动（不是 `fixed`）**：上游引擎给卡片背后拍一张快照当纹理，并假设
-   "玻璃和背后的画面一起滚"。`background-attachment: fixed` 的背景不满足这个假设——
-   页面一滚快照就过期，首屏外的卡片（手机上的天气 / 关于 / 其他站点）会变成一块黑。
-   所以背景放在 `#root` 里用 `position: absolute`，随页面一起滚；`GlassMount` 现在只是
-   统一 `tint` / `blur` 的薄包装。副作用：背景不再固定，会跟着页面滚。
+3. **滚动放在页面内部的容器里**（`#root > .scroller > .page`）：上游引擎给卡片背后拍快照，
+   且只在"容器内滚动"时重新取景；窗口级滚动不会重拍。所以页面一滚，首屏之外的卡片
+   （手机上的天气 / 关于 / 其他站点）就变成一块死黑的板子——`live`、`glass-measure`、
+   把背景改成 absolute / body 背景都试过，无效。
+   现在 `body/html` 固定 100vh、`.scroller` 负责滚动、背景放在 `.page` 上。这样手机和桌面、
+   滚动前后都是同一套上游 WebGL 玻璃。
 4. **背景是今天的必应每日壁纸**，已下载到 `public/assets/wallpaper.jpg`（同源），所以玻璃能真实折射它。
    换图就覆盖这个文件；直接引用远程 URL 不行——跨域图片不能被 WebGL 采样，卡片会变深色磨砂。
 

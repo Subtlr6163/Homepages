@@ -80,37 +80,42 @@ export default function App() {
 
   return (
     <>
-      <div
-        className="bg"
-        style={
-          APP_CONFIG.BACKGROUND_IMAGE
-            ? { backgroundImage: `url("${APP_CONFIG.BACKGROUND_IMAGE}")` }
-            : undefined
-        }
-      />
-      <div className="bg-blob bg-blob--a" />
-      <div className="bg-blob bg-blob--b" />
-
       <Menubar time={time} />
       <StatusBar time={time} />
 
-      <main className="bento">
+      <div className="scroller">
+        <div
+          className="page"
+          style={
+            APP_CONFIG.BACKGROUND_IMAGE
+              ? {
+                  backgroundImage: `linear-gradient(rgba(6, 8, 14, 0.3), rgba(6, 8, 14, 0.3)), url("${APP_CONFIG.BACKGROUND_IMAGE}")`,
+                }
+              : undefined
+          }
+        >
+          <div className="bg-blob bg-blob--a" />
+          <div className="bg-blob bg-blob--b" />
+
+          <main className="bento">
         <ProfileCard />
         <PlayerCard />
         <HitokotoCard />
         <WeatherCard />
         <AboutCard />
         <SitesCard />
-      </main>
+          </main>
 
-      <footer className="footer">
-        <span>
-          Powered by{" "}
-          <a href={APP_CONFIG.REPO_URL} target="_blank" rel="noopener noreferrer">
-            LiquidGlass Homepages
-          </a>
-        </span>
-      </footer>
+          <footer className="footer">
+            <span>
+              Powered by{" "}
+              <a href={APP_CONFIG.REPO_URL} target="_blank" rel="noopener noreferrer">
+                LiquidGlass Homepages
+              </a>
+            </span>
+          </footer>
+        </div>
+      </div>
     </>
   );
 }
