@@ -1,5 +1,5 @@
 import GlassButton from "@/components/liquid-glass/glass-button";
-import GlassCard from "@/components/liquid-glass/glass-card";
+import { GlassMount } from "@/components/GlassMount";
 import { RefreshIcon } from "@/components/icons";
 import { useHitokoto } from "@/hooks/useHitokoto";
 import { typeLabel } from "@/lib/hitokoto";
@@ -12,7 +12,7 @@ export function HitokotoCard() {
   const from = [item?.author, item?.source].filter(Boolean).join(" · ");
 
   return (
-    <GlassCard tint={0.55} blur={3} className="hitokoto p-6">
+    <GlassMount className="hitokoto p-6">
       <div className="h-head">
         <span className="dot" />
         <span>一言</span>
@@ -31,6 +31,6 @@ export function HitokotoCard() {
           disabled={loading}
         />
       </div>
-    </GlassCard>
+    </GlassMount>
   );
 }

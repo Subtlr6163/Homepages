@@ -1,5 +1,5 @@
 import GlassButton from "@/components/liquid-glass/glass-button";
-import GlassCard from "@/components/liquid-glass/glass-card";
+import { GlassMount } from "@/components/GlassMount";
 
 const LINKS = [
   { label: "📝 博客", href: "https://blog.upsetqaq.com.cn" },
@@ -8,7 +8,7 @@ const LINKS = [
 
 export function SitesCard() {
   return (
-    <GlassCard tint={0.55} blur={3} className="sites p-6">
+    <GlassMount className="sites p-6">
       <h3 className="section-title">其他站点</h3>
       <ul>
         {LINKS.map((l) => (
@@ -26,6 +26,6 @@ export function SitesCard() {
           </GlassButton>
         </li>
       </ul>
-    </GlassCard>
+    </GlassMount>
   );
 }

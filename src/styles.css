@@ -817,3 +817,20 @@ body {
   background: rgba(255, 255, 255, 0.42);
   border-color: rgba(0, 0, 0, 0.12);
 }
+
+
+/* ===== 窄屏卡片的 CSS 磨砂 =====
+ * 上游引擎在首屏之外抓不到背景（见 components/GlassMount.tsx），
+ * 手机上改用 backdrop-filter 实现同样的深色玻璃观感。
+ */
+.glass-fallback {
+  position: relative;
+  background: rgba(18, 20, 30, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 16px 36px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}

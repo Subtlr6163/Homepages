@@ -32,8 +32,12 @@ Node ≥ 20。`@ui-sdk/core` / `@ui-sdk/react` 是 beta 包，锁定在 `0.1.0-b
    - 所有 `GlassButton` 传 `pull={false}`，去掉按住拖动时的"果冻拉伸"；
    - `glass-layer.tsx`：`PRESS_SCALE 1.08 → 1.05`、`HOVER_SCALE 1.04 → 1.02`、`HOVER_GROW 0.08 → 0.04`；
    - `engine.ts`：`SPRINGS.press` 从 `{ omega: 16, zeta: 0.6 }` 改成 `{ omega: 14, zeta: 0.9 }`（更慢、几乎不过冲）。
-2. **页脚**：`Powered by (LiquidGlass Homepages)`，链接到 `https://github.com/Subtlr6163/Homepages`（`src/config.ts` 的 `REPO_URL`）。
-3. **背景是今天的必应每日壁纸**，已下载到 `public/assets/wallpaper.jpg`（同源），所以玻璃能真实折射它。
+2. **页脚**：`Powered by LiquidGlass Homepages`（不带括号），链接到 `https://github.com/Subtlr6163/Homepages`（`src/config.ts` 的 `REPO_URL`）。
+3. **窄屏用 CSS 磨砂玻璃**：上游引擎在首帧给卡片背后拍快照，卡片如果当时在视口之外
+   （手机上首屏的天气 / 关于 / 其他站点），拍到的是空画面且不会重拍，卡片会变成死黑板子。
+   所以 `components/GlassMount.tsx` 在 `max-width: 899px` 时改用 `backdrop-filter` 的
+   `.glass-fallback`，宽屏仍然用上游 `GlassCard`。
+4. **背景是今天的必应每日壁纸**，已下载到 `public/assets/wallpaper.jpg`（同源），所以玻璃能真实折射它。
    换图就覆盖这个文件；直接引用远程 URL 不行——跨域图片不能被 WebGL 采样，卡片会变深色磨砂。
 
    刷新成当天的必应壁纸：
@@ -43,10 +47,10 @@ Node ≥ 20。`@ui-sdk/core` / `@ui-sdk/react` 是 beta 包，锁定在 `0.1.0-b
    curl -s "https://cn.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&mkt=zh-CN"
    # 2) 把 images[0].url 拼上 https://cn.bing.com 下载，覆盖 wallpaper.jpg
    ```
-4. **菜单位置**：`src/config.ts` 里没有玻璃相关开关，卡片观感调 `GlassCard` 的 `tint` / `blur`：
+5. **卡片观感**：`GlassMount` 的 `tint` / `blur`（默认 0.34 / 5）：
 
    ```tsx
-   <GlassCard tint={0.55} blur={3} className="profile p-6">…</GlassCard>
+   <GlassMount tint={0.34} blur={5} className="profile p-6">…</GlassMount>
    ```
 
 ## 功能对照

@@ -1,7 +1,7 @@
 import { useState, type PointerEvent as ReactPointerEvent } from "react";
 
 import GlassButton from "@/components/liquid-glass/glass-button";
-import GlassCard from "@/components/liquid-glass/glass-card";
+import { GlassMount } from "@/components/GlassMount";
 import { NextIcon, PauseIcon, PlayIcon, PrevIcon, SearchIcon } from "@/components/icons";
 import { usePlayer } from "@/hooks/usePlayer";
 
@@ -51,7 +51,7 @@ export function PlayerCard() {
   };
 
   return (
-    <GlassCard tint={0.55} blur={3} className="player p-6">
+    <GlassMount className="player p-6">
       <div className="now-playing">
         <div className={`disc${p.playing ? " playing" : ""}`}>
           <img
@@ -159,6 +159,6 @@ export function PlayerCard() {
       )}
 
       <audio ref={p.audioRef} hidden />
-    </GlassCard>
+    </GlassMount>
   );
 }

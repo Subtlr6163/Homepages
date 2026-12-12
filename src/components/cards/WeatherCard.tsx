@@ -1,4 +1,4 @@
-import GlassCard from "@/components/liquid-glass/glass-card";
+import { GlassMount } from "@/components/GlassMount";
 import { useWeather } from "@/hooks/useWeather";
 import {
   WEATHER_CONFIG,
@@ -35,7 +35,7 @@ export function WeatherCard() {
   });
 
   return (
-    <GlassCard tint={0.55} blur={3} className="weather p-6">
+    <GlassMount className="weather p-6">
       <div className="w-top">
         <span className="w-city">{city}</span>
         <button type="button" className="w-updated" onClick={reload} title="点击刷新">
@@ -81,6 +81,6 @@ export function WeatherCard() {
           <b>{failed || current?.wind_speed_10m == null ? "--" : `${Math.round(current.wind_speed_10m)} km/h`}</b>
         </li>
       </ul>
-    </GlassCard>
+    </GlassMount>
   );
 }

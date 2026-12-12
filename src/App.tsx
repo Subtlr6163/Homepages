@@ -107,7 +107,7 @@ export default function App() {
         <span>
           Powered by{" "}
           <a href={APP_CONFIG.REPO_URL} target="_blank" rel="noopener noreferrer">
-            (LiquidGlass Homepages)
+            LiquidGlass Homepages
           </a>
         </span>
       </footer>

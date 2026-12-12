@@ -1,5 +1,5 @@
 import GlassButton from "@/components/liquid-glass/glass-button";
-import GlassCard from "@/components/liquid-glass/glass-card";
+import { GlassMount } from "@/components/GlassMount";
 import { BilibiliIcon, GithubIcon, MailIcon, XIcon } from "@/components/icons";
 
 const SOCIALS = [
@@ -11,7 +11,7 @@ const SOCIALS = [
 
 export function ProfileCard() {
   return (
-    <GlassCard tint={0.55} blur={3} className="profile p-6">
+    <GlassMount className="profile p-6">
       <div className="avatar-ring">
         <img className="avatar" src="/assets/avatar.gif" alt="avatar" />
       </div>
@@ -37,6 +37,6 @@ export function ProfileCard() {
           </GlassButton>
         ))}
       </div>
-    </GlassCard>
+    </GlassMount>
   );
 }
