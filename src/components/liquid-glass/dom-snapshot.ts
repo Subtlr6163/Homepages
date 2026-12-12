@@ -906,6 +906,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
         bounds.h = Math.min(box.y + box.h, region.bottom - originY) - bounds.y
       }
       // A fixed background is laid out in the viewport, whatever the element's box.
+      // A fixed background is laid out in the viewport, whatever the element's box.
       const area: Box = style.backgroundAttachment.includes('fixed') ? { x: -originX, y: -originY, w: innerWidth, h: innerHeight } : box
       ctx.save()
       ctx.beginPath()

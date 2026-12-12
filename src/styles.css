@@ -28,18 +28,29 @@ body {
     "PingFang SC", "Microsoft YaHei", sans-serif;
   color: var(--text);
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 24px 24px calc(24px + var(--safe-bottom));
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   background: var(--bg);
   overscroll-behavior-y: none;
 }
 
-/* ===== 背景 ===== */
+/* ===== 背景 =====
+ * 用 absolute 而不是 fixed：上游玻璃假设玻璃和背后的画面一起滚，
+ * 固定背景不满足这个假设，滚动后卡片会抓不到画面（手机首屏外尤其明显）。
+ */
+#root {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px calc(24px + var(--safe-bottom));
+}
 .bg {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -3;
   background-size: cover;
@@ -50,7 +61,7 @@ body {
 }
 
 .bg-blob {
-  position: fixed;
+  position: absolute;
   width: 50vmax;
   height: 50vmax;
   border-radius: 50%;
@@ -182,8 +193,8 @@ body {
   .ios-statusbar {
     display: none;
   }
-  body {
-    padding-top: 56px;
+  #root {
+    padding-top: 0;
   }
 }
 @media (max-width: 620px) {
@@ -193,13 +204,11 @@ body {
   .ios-statusbar {
     display: flex;
   }
-  body {
-    padding-top: 70px;
-  }
 }
 
 /* ===== 网格 ===== */
 .bento {
+  margin-top: 56px;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   grid-auto-rows: min-content;
@@ -249,9 +258,11 @@ body {
 }
 
 @media (max-width: 620px) {
-  body {
-    padding: 16px;
-    padding-top: 70px;
+  #root {
+    padding: 0 16px 16px;
+  }
+  .bento {
+    margin-top: 70px;
   }
   .bento {
     grid-template-columns: 1fr;
@@ -819,18 +830,3 @@ body {
 }
 
 
-/* ===== 窄屏卡片的 CSS 磨砂 =====
- * 上游引擎在首屏之外抓不到背景（见 components/GlassMount.tsx），
- * 手机上改用 backdrop-filter 实现同样的深色玻璃观感。
- */
-.glass-fallback {
-  position: relative;
-  background: rgba(18, 20, 30, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
-    0 16px 36px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-}
