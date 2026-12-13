@@ -34,23 +34,27 @@ body {
 }
 
 #root {
-  height: 100vh;
-  position: relative;
+  /* 不用 vh：真机上 100vh 按"最大视口"算，最后一段会永久压在浏览器工具栏下面。
+   * fixed + inset:0 跟着可视视口走，Rollbar 收起/展开都正确。 */
+  position: fixed;
+  inset: 0;
 }
 
 /* 页面在内部容器里滚动：上游对"容器内滚动"会重新取景，
  * 而窗口滚动不会（那正是下面卡片抓不到背景的原因）。 */
 .scroller {
-  height: 100vh;
+  position: absolute;
+  inset: 0;
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
 }
 
 .page {
   position: relative;
   overflow: hidden;      /* 裁掉越界的光斑，避免撑出多余滚动高度 */
-  min-height: 100vh;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
